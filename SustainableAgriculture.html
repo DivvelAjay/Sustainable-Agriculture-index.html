@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sustainable Agriculture System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4fff4;
+      padding: 20px;
+    }
+    h1 {
+      color: green;
+      text-align: center;
+    }
+    .section {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      padding: 6px;
+      width: 200px;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: darkgreen;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌱 Sustainable Agriculture System 🌱</h1>
+
+  <!-- Crop Recommendation Section -->
+  <div class="section">
+    <h2>🌾 Crop Recommendation</h2>
+    <label>Nitrogen value:</label>
+    <input type="number" id="nitrogen">
+
+    <label>Phosphorus value:</label>
+    <input type="number" id="phosphorus">
+
+    <label>Potassium value:</label>
+    <input type="number" id="potassium">
+
+    <label>Temperature (°C):</label>
+    <input type="number" id="temperature">
+
+    <label>Humidity (%):</label>
+    <input type="number" id="humidity">
+
+    <label>pH value:</label>
+    <input type="number" step="0.1" id="ph">
+
+    <label>Rainfall (mm):</label>
+    <input type="number" id="rainfall">
+
+    <button onclick="recommendCrop()">Recommend Crop</button>
+    <div class="result" id="cropResult"></div>
+  </div>
+
+  <!-- Crop Yield Prediction Section -->
+  <div class="section">
+    <h2>📊 Crop Yield Prediction</h2>
+    <label>Rainfall (mm/year):</label>
+    <input type="number" id="rainfallYear">
+
+    <label>Average Temperature (°C):</label>
+    <input type="number" id="avgTemp">
+
+    <label>Fertilizer/Pesticide Usage (kg/ha):</label>
+    <input type="number" id="fertilizer">
+
+    <label>Area of Cultivation (hectares):</label>
+    <input type="number" id="area">
+
+    <button onclick="predictYield()">Predict Yield</button>
+    <div class="result" id="yieldResult"></div>
+  </div>
+
+  <script>
+    function recommendCrop() {
+      let nitrogen = parseFloat(document.getElementById("nitrogen").value);
+      let phosphorus = parseFloat(document.getElementById("phosphorus").value);
+      let potassium = parseFloat(document.getElementById("potassium").value);
+      let temperature = parseFloat(document.getElementById("temperature").value);
+      let humidity = parseFloat(document.getElementById("humidity").value);
+      let ph = parseFloat(document.getElementById("ph").value);
+      let rainfall = parseFloat(document.getElementById("rainfall").value);
+
+      let crop = "Maize"; // default
+      if (rainfall > 200 && temperature > 20 && humidity > 70) {
+        crop = "Rice";
+      } else if (ph >= 6.0 && ph <= 7.5 && nitrogen > 50) {
+        crop = "Wheat";
+      } else if (temperature >= 20 && temperature <= 30 && rainfall < 100) {
+        crop = "Groundnut";
+      }
+
+      document.getElementById("cropResult").innerText = "✅ Recommended Crop: " + crop;
+    }
+
+    function predictYield() {
+      let rainfallYear = parseFloat(document.getElementById("rainfallYear").value);
+      let avgTemp = parseFloat(document.getElementById("avgTemp").value);
+      let fertilizer = parseFloat(document.getElementById("fertilizer").value);
+      let area = parseFloat(document.getElementById("area").value);
+
+      let yieldValue = 0.5 * rainfallYear + 2.0 * avgTemp - 0.1 * fertilizer + 0.05 * area;
+      document.getElementById("yieldResult").innerText = "📊 Predicted Crop Yield (kg/ha): " + yieldValue.toFixed(2);
+    }
+  </script>
+</body>
+</html>

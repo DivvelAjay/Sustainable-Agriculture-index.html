@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Graphs</title> <!-- Corrected title -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f7fa;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    form {
+      max-width: 500px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #27ae60;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #219150;
+    }
+    #result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      color: #34495e;
+    }
+    canvas {
+      display: block;
+      max-width: 700px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>graphs
+  <form id="cropForm">
+    <label>Nitrogen value:</label>
+    <input type="number" id="nitrogen" required>
+
+    <label>Phosphorus value:</label>
+    <input type="number" id="phosphorus" required>
+
+    <label>Potassium value:</label>
+    <input type="number" id="potassium" required>
+
+    <label>Temperature (°C):</label>
+    <input type="number" id="temperature" step="0.1" required>
+
+    <label>Humidity (%):</label>
+    <input type="number" id="humidity" step="0.1" required>
+
+    <label>pH value:</label>
+    <input type="number" id="ph" step="0.1" required>
+
+    <label>Rainfall (mm):</label>
+    <input type="number" id="rainfall" step="0.1" required>
+
+    <button type="button" onclick="recommendCrop()">Get Recommendation</button>
+  </form>
+
+  <div id="result"></div>
+  <canvas id="cropChart"></canvas>
+
+  <script>
+    let chart; // global chart variable
+
+    function recommendCrop() {
+      let nitrogen = parseFloat(document.getElementById("nitrogen").value);
+      let phosphorus = parseFloat(document.getElementById("phosphorus").value);
+      let potassium = parseFloat(document.getElementById("potassium").value);
+      let temperature = parseFloat(document.getElementById("temperature").value);
+      let humidity = parseFloat(document.getElementById("humidity").value);
+      let ph = parseFloat(document.getElementById("ph").value);
+      let rainfall = parseFloat(document.getElementById("rainfall").value);
+
+      let crop;
+
+      if (rainfall > 200 && temperature > 20 && humidity > 70) {
+        crop = "Rice";
+      } else if (ph >= 6.0 && ph <= 7.5 && nitrogen > 50) {
+        crop = "Wheat";
+      } else if (temperature >= 20 && temperature <= 30 && rainfall < 100) {
+        crop = "Groundnut";
+      } else {
+        crop = "Maize";
+      }
+
+      document.getElementById("result").innerHTML = "✅ Recommended Crop: " + crop;
+
+      // Prepare data for chart
+      const labels = ["Nitrogen", "Phosphorus", "Potassium", "Temperature", "Humidity", "pH", "Rainfall"];
+      const values = [nitrogen, phosphorus, potassium, temperature, humidity, ph, rainfall];
+
+      // Destroy old chart if exists
+      if (chart) {
+        chart.destroy();
+      }
+
+      // Create new chart
+      const ctx = document.getElementById("cropChart").getContext("2d");
+      chart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "Input Values",
+            data: values,
+            backgroundColor: [
+              "#3498db",
+              "#9b59b6",
+              "#e67e22",
+              "#2ecc71",
+              "#f1c40f",
+              "#34495e",
+              "#1abc9c"
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: "Crop Input Parameters"
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
